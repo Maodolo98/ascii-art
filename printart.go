@@ -7,6 +7,7 @@ import (
 
 func PrintArt(s string, tab map[rune][]string) {
 	lines := strings.Split(strings.ReplaceAll(s, "\\n", "\n"), "\n")
+	//lines := strings.Fields(s)
 
 	for i, line := range lines {
 		//verify if line is vide

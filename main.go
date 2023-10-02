@@ -44,6 +44,10 @@ func main() {
 	}
 
 	text := os.Args[1]
-	dict, _ := Read("standard.txt")
-	PrintArt(text, dict)
+	if text == "\n" {
+		fmt.Println()
+	} else {
+		dict, _ := Read("standard.txt")
+		PrintArt(text, dict)
+	}
 }

@@ -7,39 +7,6 @@ import (
 	//"strings"
 )
 
-func Mappeur() map[rune]string {
-	dictio := make(map[rune]string)
-	tab, error := Dictionnaire("standard.txt")
-	for i := 0; i < len(tab); i++ {
-		//tab[i] = strings.Trim(tab[i], "\n")
-	}
-	if error != nil {
-		fmt.Println("Error template introuvable")
-		fmt.Printf("error: %v\n", error)
-		os.Exit(0)
-
-	}
-	j := 33
-	for i := 'A'; i <= 'Z'; i++ {
-		dictio[i] = tab[j]
-		j++
-	}
-	k := 65
-	for j := 'a'; j <= 'z'; j++ {
-		dictio[j] = tab[k]
-		k++
-	}
-
-	l := 16
-
-	for c := '1'; c <= '9'; c++ {
-		dictio[c] = tab[l]
-		l++
-	}
-
-	return dictio
-}
-
 func Read(file string) (map[rune][]string, error) {
 	input, err := os.ReadFile(file)
 	if err != nil {
