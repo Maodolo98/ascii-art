@@ -7,29 +7,33 @@ import (
 
 func PrintArt(s string, tab map[rune][]string) {
 	lines := strings.Split(strings.ReplaceAll(s, "\\n", "\n"), "\n")
-	//lines := strings.Fields(s)
 
-	for i, line := range lines {
+	for _, line := range lines {
+
+		if line == "" {
+			fmt.Println()
+			continue
+		}
 		//verify if line is vide
 
-		if len(line) < 1 {
-			if i != len(line)-1 {
-				//fmt.Print("\n")
-			} else {
-				return
+		// if len(line) < 1 {
+		// 	if i != len(line)-1{
+		// 		fmt.Print("\n")
+		// 	} else {
+		// 		return
+		// 	}
+		// 	continue
+		// } else {
+		//Parcour chaque ligne d map avec comme taille max 8
+		for i := 0; i < 8; i++ {
+			//Parcourir chaque ligne du caractère
+			for x := 0; x < len(line); x++ {
+				fmt.Print(tab[rune(line[x])][i])
 			}
-			continue
-		} else {
-			//Parcour chaque ligne d map avec comme taille max 8
-			for i := 1; i < 9; i++ {
-				//Parcourir chaque ligne du caractère
-				for _, x := range line {
-					fmt.Print(tab[x][i])
-				}
-				fmt.Println()
+			fmt.Println(i)
 
-			}
 		}
+		//}
 	}
 }
 

@@ -12,7 +12,6 @@ func Read(file string) (map[rune][]string, error) {
 	if err != nil {
 		return nil, fmt.Errorf("Erreur de lecture %v", err)
 	}
-
 	tab := map[rune][]string{}
 
 	rep := strings.ReplaceAll(string(input), "\r", "")
@@ -20,10 +19,11 @@ func Read(file string) (map[rune][]string, error) {
 
 	key := ' '
 	lignes := []string{}
-
-	for i, ligne := range div {
-		i++
-
+	i := 1
+	for j, ligne := range div {
+		if j == 0{
+			continue
+		}
 		if i%9 == 0 {
 			lignes = append(lignes, ligne)
 			tab[key] = lignes
@@ -33,6 +33,8 @@ func Read(file string) (map[rune][]string, error) {
 		if ligne != "" {
 			lignes = append(lignes, ligne)
 		}
+		i++
 	}
+	
 	return tab, nil
 }
