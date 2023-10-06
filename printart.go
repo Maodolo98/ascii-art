@@ -30,7 +30,7 @@ func PrintArt(s string, tab map[rune][]string) {
 			for x := 0; x < len(line); x++ {
 				fmt.Print(tab[rune(line[x])][i])
 			}
-			fmt.Println(i)
+			fmt.Println()
 
 		}
 		//}
