@@ -4,13 +4,12 @@ import (
 	"fmt"
 	"os"
 	"strings"
-	//"strings"
 )
 
 func Read(file string) (map[rune][]string, error) {
 	input, err := os.ReadFile(file)
 	if err != nil {
-		return nil, fmt.Errorf("Erreur de lecture %v", err)
+		return nil, fmt.Errorf("erreur de lecture %v", err)
 	}
 	tab := map[rune][]string{}
 
@@ -21,7 +20,7 @@ func Read(file string) (map[rune][]string, error) {
 	lignes := []string{}
 	i := 1
 	for j, ligne := range div {
-		if j == 0{
+		if j == 0 {
 			continue
 		}
 		if i%9 == 0 {
@@ -35,6 +34,6 @@ func Read(file string) (map[rune][]string, error) {
 		}
 		i++
 	}
-	
+
 	return tab, nil
 }
